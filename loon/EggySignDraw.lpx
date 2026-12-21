@@ -1,0 +1,11 @@
+#!name = 蛋仔派对签到抽奖
+#!desc = 网易会员小程序：打开一次抓登录头，每日自动签到+抽奖
+#!author = baoyou
+#!loon_version = 3.5.1(978)
+
+[Script]
+http-request ^https://inf-miniapp\.ds\.163\.com/ script-path=https://raw.githubusercontent.com/lauxr/lumi-rules/main/loon/scripts/eggy-sign-draw.js, tag=蛋仔抓头, enable=true
+cron "5 0 * * *" script-path=https://raw.githubusercontent.com/lauxr/lumi-rules/main/loon/scripts/eggy-sign-draw.js, tag=蛋仔签到抽奖, enable=true
+
+[Mitm]
+hostname = inf-miniapp.ds.163.com
