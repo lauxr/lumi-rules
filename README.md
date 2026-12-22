@@ -18,13 +18,6 @@
 |---|---|
 | Emby 直连 | [![导入](https://img.shields.io/badge/导入-0a84ff)](https://lauxr.github.io/lumi-rules/import.html?src=routing/EmbyDirect.arrs) |
 
-## 配置
-
-| 配置 | 导入 | 说明 |
-|---|---|---|
-| lunaria | [![导入](https://img.shields.io/badge/导入-0a84ff)](https://www.nsloon.com/openloon/import?sub=https%3A%2F%2Fraw.githubusercontent.com%2Flauxr%2Flumi-rules%2Fmain%2Floon%2Flunaria.lcf) | 日常分流模板，导入后添加自己的订阅，并生成、信任自己的 CA 证书 |
-| lunaria-capture | [![导入](https://img.shields.io/badge/导入-0a84ff)](https://www.nsloon.com/openloon/import?sub=https%3A%2F%2Fraw.githubusercontent.com%2Flauxr%2Flumi-rules%2Fmain%2Floon%2Flunaria-capture.lcf) | 抓包版，无插件与去广告规则，`[Remote Proxy]` 与 `[Remote Filter]` 留空自行填写 |
-
 ## 插件
 
 | 插件 | 导入 | 说明 |
