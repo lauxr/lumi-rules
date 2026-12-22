@@ -4,7 +4,8 @@
 #!loon_version = 3.5.1(978)
 
 [Script]
-http-request ^https://inf-miniapp\.ds\.163\.com/v1/miniapp/(role-act|act)/ script-path=https://raw.githubusercontent.com/lauxr/lumi-rules/main/loon/scripts/eggy-sign-draw.js, tag=蛋仔抓头, requires-body=true, enable=true
+http-request ^https://inf-miniapp\.ds\.163\.com/v1/miniapp/(role-act|act)/ script-path=https://raw.githubusercontent.com/lauxr/lumi-rules/main/loon/scripts/eggy-sign-draw.js, tag=蛋仔抓头, enable=true
+http-request ^https://inf-miniapp\.ds\.163\.com/.*taskInfo script-path=https://raw.githubusercontent.com/lauxr/lumi-rules/main/loon/scripts/eggy-sign-draw.js, tag=蛋仔抓角色, requires-body=true, enable=true
 cron "5 0 * * *" script-path=https://raw.githubusercontent.com/lauxr/lumi-rules/main/loon/scripts/eggy-sign-draw.js, tag=蛋仔签到抽奖, enable=true
 
 [Mitm]
