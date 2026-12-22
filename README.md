@@ -10,6 +10,7 @@
 | 123云盘去广告 | [![导入](https://img.shields.io/badge/导入-0a84ff)](https://lauxr.github.io/lumi-rules/import.html?src=modules/123PanBlockAD.amod) |  |
 | 酷狗概念版去广告 | [![导入](https://img.shields.io/badge/导入-0a84ff)](https://lauxr.github.io/lumi-rules/import.html?src=modules/KuGouYouthBlockAD.amod) |  |
 | 酷狗音乐去广告 | [![导入](https://img.shields.io/badge/导入-0a84ff)](https://lauxr.github.io/lumi-rules/import.html?src=modules/KuGouMusicBlockAD.amod) |  |
+| 网易云每日抽奖 | [![导入](https://img.shields.io/badge/导入-0a84ff)](https://lauxr.github.io/lumi-rules/import.html?src=modules/NcmLottery.amod) |  |
 
 ## 规则集
 
