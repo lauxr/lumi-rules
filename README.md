@@ -22,5 +22,4 @@
 
 | 插件 | 导入 | 说明 |
 |---|---|---|
-| 蛋仔派对签到抽奖 | [![导入](https://img.shields.io/badge/导入-0a84ff)](https://www.nsloon.com/openloon/import?plugin=https%3A%2F%2Fraw.githubusercontent.com%2Flauxr%2Flumi-rules%2Fmain%2Floon%2FEggySignDraw.lpx) | 每天 0:05 自动签到抽奖，装好打开一次网易会员小程序 |
 | 网易云每日抽奖 | [![导入](https://img.shields.io/badge/导入-0a84ff)](https://www.nsloon.com/openloon/import?plugin=https%3A%2F%2Fraw.githubusercontent.com%2Flauxr%2Flumi-rules%2Fmain%2Floon%2FNcmLottery.lpx) | 每天 0:10 自动抽奖、领一日会员、签到，装好打开一次网易云音乐 |
