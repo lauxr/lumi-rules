@@ -1,0 +1,11 @@
+#!name = 网易云每日抽奖
+#!desc = 云小编每日抽奖3次+领一日会员+签到，打开网易云一次抓头
+#!author = baoyou
+#!loon_version = 3.5.1(988)
+
+[Script]
+http-request ^https://interface3\.music\.163\.com/(xeapi|eapi)/ script-path=https://raw.githubusercontent.com/lauxr/lumi-rules/main/loon/scripts/ncm-lottery.js, tag=网易云抓头, enable=true
+cron "10 0 * * *" script-path=https://raw.githubusercontent.com/lauxr/lumi-rules/main/loon/scripts/ncm-lottery.js, tag=网易云抽奖, enable=true
+
+[Mitm]
+hostname = interface3.music.163.com
