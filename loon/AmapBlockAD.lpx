@@ -1,0 +1,34 @@
+#!name = 高德地图去广告
+#!desc = 拦截高德地图开屏广告、首页运营弹窗/浮球、登录引导、任务运营及第三方广告 SDK；某些情况需清除缓存或重新安装 App 才生效。
+#!author = baoyou
+#!icon = https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/6b/ff/13/6bff139a-46ce-b6ef-4fd2-fce0adb49e58/AppIcon-0-0-1x_U007epad-0-1-0-85-220.png/256x256bb.png
+#!loon_version = 3.5.1(978)
+
+[Rule]
+# 第三方广告 SDK 与归因域名（腾讯优量汇/AppsFlyer），不含 QQ 登录域名
+DOMAIN,appsupport.qq.com,REJECT
+DOMAIN,rmonitor.qq.com,REJECT
+DOMAIN,huatuocode.huatuo.qq.com,REJECT
+DOMAIN,tdid.m.qq.com,REJECT
+DOMAIN,tux.qq.com,REJECT
+DOMAIN,cloud.tgpa.qq.com,REJECT
+DOMAIN,data.ab.qq.com,REJECT
+DOMAIN,iosqqdata.ab.qq.com,REJECT
+DOMAIN-SUFFIX,appsflyersdk.com,REJECT
+
+[Rewrite]
+# 开屏广告（阿里妈妈），拒绝并返回空文本 {}
+request if ${url} ~= /^https?:\/\/m5\.amap\.com\/ws\/valueadded\/alimama\// then reject_dict(200)
+# 首页运营弹窗/推广位，拒绝并返回空文本 {}
+request if ${url} ~= /^https?:\/\/m5\.amap\.com\/ws\/promote\// then reject_dict(200)
+# 首页运营浮球卡片，拒绝并返回空文本 {}
+request if ${url} ~= /^https?:\/\/m5\.amap\.com\/ws\/faas\/amap-navigation\/main-page-aiqs(?:\?|$)/ then reject_dict(200)
+# 任务平台运营任务，拒绝并返回空文本 {}
+request if ${url} ~= /^https?:\/\/m5\.amap\.com\/ws\/faas\/amap-navigation\/task-platform\// then reject_dict(200)
+# 登录引导弹窗，拒绝并返回空文本 {}
+request if ${url} ~= /^https?:\/\/m5\.amap\.com\/ws\/aggregate\/user\/login-guide(?:\?|$)/ then reject_dict(200)
+# 广告归因上报，拒绝并返回空文本 {}
+request if ${url} ~= /^https?:\/\/m5\.amap\.com\/ws\/asa\/ads_attribution(?:\?|$)/ then reject_dict(200)
+
+[Mitm]
+hostname = m5.amap.com

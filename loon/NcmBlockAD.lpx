@@ -1,0 +1,48 @@
+#!name = 网易云音乐去广告
+#!desc = 拦截网易云音乐开屏/信息流/弹窗/运营位等广告，附每日抽奖/领一日会员/签到（插件参数里可开关，默认开启，每天 0:10 自动跑，装好打开一次网易云音乐抓登录信息）；某些情况需清除缓存或重新安装 App 才生效。
+#!author = baoyou
+#!icon = https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/16/5e/ec/165eecfd-abd0-e2dc-c234-a995c42d1bbc/appIconNew-0-0-1x_U007epad-0-1-0-85-220.png/256x256bb.png
+#!loon_version = 3.5.1(988)
+
+[Argument]
+lottery = switch,true,type=boolean,tag=每日抽奖,desc=每天 0:10 自动抽奖 3 次、领一日会员、签到
+
+[Rule]
+DOMAIN,iadmat.nosdn.127.net,REJECT
+DOMAIN,iadmatapk.nosdn.127.net,REJECT
+DOMAIN,iadmusicmat.music.126.net,REJECT
+DOMAIN,iadmusicmatvideo.music.126.net,REJECT
+DOMAIN-SUFFIX,gdt.qq.com,REJECT
+DOMAIN,rdelivery.qq.com,REJECT
+
+[Rewrite]
+# 广告接口：开屏/信息流/弹窗广告、配置与曝光上报，拒绝并返回空文本 {}
+request if ${url} ~= /^https?:\/\/interface3\.music\.163\.com\/x?eapi\/ad\// then reject_dict(200)
+# 广告归因上报，拒绝并返回空文本 {}
+request if ${url} ~= /^https?:\/\/interface3\.music\.163\.com\/x?eapi\/ocpc\/ad\// then reject_dict(200)
+# 运营位资源：横幅/弹窗/挂件等投放位，拒绝并返回空文本 {}
+request if ${url} ~= /^https?:\/\/interface3\.music\.163\.com\/x?eapi\/link\/position\/show\/(?:resource|strategy)(?:\?|$)/ then reject_dict(200)
+# 场景运营资源：播放页等场景卡片，拒绝并返回空文本 {}
+request if ${url} ~= /^https?:\/\/interface3\.music\.163\.com\/x?eapi\/link\/scene\/show\/resource(?:\/scene-code\/player)?(?:\?|$)/ then reject_dict(200)
+# 弹窗投放，拒绝并返回空文本 {}
+request if ${url} ~= /^https?:\/\/interface3\.music\.163\.com\/x?eapi\/delivery\/batch-deliver(?:\?|$)/ then reject_dict(200)
+# 弹窗投放（主域名），拒绝并返回空文本 {}
+request if ${url} ~= /^https?:\/\/music\.163\.com\/x?eapi\/delivery\/(?:deliver|cashier\/alg\/popup)(?:\?|$)/ then reject_dict(200)
+# 弹窗查询，拒绝并返回空文本 {}
+request if ${url} ~= /^https?:\/\/interface3\.music\.163\.com\/x?eapi\/sp\/flow\/popup\/query(?:\?|$)/ then reject_dict(200)
+# 悬浮挂件气泡，拒绝并返回空文本 {}
+request if ${url} ~= /^https?:\/\/interface3\.music\.163\.com\/x?eapi\/pendant\/bubble\/judge(?:\?|$)/ then reject_dict(200)
+# 评论信息流插入广告，拒绝并返回空文本 {}
+request if ${url} ~= /^https?:\/\/interface3\.music\.163\.com\/x?eapi\/comment\/feed\/inserted\/resources\/combined(?:\?|$)/ then reject_dict(200)
+# 动态广告资源，拒绝并返回空文本 {}
+request if ${url} ~= /^https?:\/\/interface3\.music\.163\.com\/x?eapi\/social\/event\/bff\/ad\/resources(?:\?|$)/ then reject_dict(200)
+# 广告素材批量下发，拒绝并返回空文本 {}
+request if ${url} ~= /^https?:\/\/interface3\.music\.163\.com\/x?eapi\/aio\/produce\/material\/batch\/get(?:\?|$)/ then reject_dict(200)
+
+[Script]
+http-response ^https?:\/\/interface3\.music\.163\.com\/x?eapi\/link\/page\/rcmd\/resource\/show(?:\?|$) script-path=https://raw.githubusercontent.com/lauxr/lumi-rules/main/loon/scripts/ncm-home-ad.js, tag=网易云首页广告, requires-body=true, binary-body-mode=true, timeout=30, enable=true
+http-request ^https://interface3\.music\.163\.com/(xeapi|eapi)/ script-path=https://raw.githubusercontent.com/lauxr/lumi-rules/main/loon/scripts/ncm-lottery.js, tag=网易云抓头, enabled={lottery}
+cron "10 0 * * *" script-path=https://raw.githubusercontent.com/lauxr/lumi-rules/main/loon/scripts/ncm-lottery.js, tag=网易云抽奖, enabled={lottery}
+
+[Mitm]
+hostname = interface3.music.163.com, music.163.com
