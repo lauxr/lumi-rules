@@ -1,0 +1,22 @@
+#!name = 哔哩哔哩去广告
+#!desc = 拦截哔哩哔哩开屏广告、首页推荐流广告卡与横幅、广告投放域名及大会员广告素材上报；某些情况需清除缓存或重新安装 App 才生效。
+#!author = baoyou
+#!icon = https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/08/85/ec/0885ec31-7659-e2be-505b-03b2af2405a1/AppIcon-0-0-1x_U007epad-0-1-0-sRGB-85-220.png/256x256bb.png
+#!loon_version = 3.5.1(988)
+
+[Rule]
+DOMAIN,cm.bilibili.com,REJECT
+
+[Rewrite]
+# 开屏广告：展示/列表/品牌/活动，拒绝并返回空文本 {}
+request if ${url} ~= /^https?:\/\/app\.bilibili\.com\/x\/v2\/splash\/(?:show|list|brand\/list|event\/list2)(?:\?|$)/ then reject_dict(200)
+# 大会员广告素材上报，拒绝并返回空文本 {}
+request if ${url} ~= /^https?:\/\/api\.bilibili\.com\/x\/vip\/ads\// then reject_dict(200)
+# 游戏中心首页广告，拒绝并返回空文本 {}
+request if ${url} ~= /^https?:\/\/line3-h5-mobile-api\.biligame\.com\/game\/center\/h5\/home\/ad\// then reject_dict(200)
+
+[Script]
+http-response ^https?:\/\/app\.bilibili\.com\/x\/v2\/feed\/index(?:\?|$) script-path=https://raw.githubusercontent.com/lauxr/lumi-rules/main/loon/scripts/bili-feed-ad.js, tag=哔哩哔哩首页广告, requires-body=true, timeout=30, enable=true
+
+[Mitm]
+hostname = app.bilibili.com, api.bilibili.com, line3-h5-mobile-api.biligame.com
