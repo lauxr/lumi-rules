@@ -1,0 +1,21 @@
+#!name = 菜鸟去广告
+#!desc = 拦截菜鸟开屏/首页广告位、广告曝光上报、引导广告包及第三方广告 SDK；某些情况需清除缓存或重新安装 App 才生效。
+#!author = baoyou
+#!loon_version = 3.5.1(988)
+
+[Rule]
+DOMAIN,df.tanx.com,REJECT
+DOMAIN,ssp.iytcdn.com,REJECT
+DOMAIN,admonitor-feedback.cn-hangzhou.log.aliyuncs.com,REJECT
+DOMAIN,poplayer.template.alibaba.com,REJECT
+
+[Rewrite]
+# 首页/开屏广告位下发，拒绝并返回空文本 {}
+request if ${url} ~= /^https?:\/\/[^\/]*\.cainiao\.com\/gw\/mtop\.cainiao\.guoguo\.nbnetflow\.ads\.show\.cn\// then reject_dict(200)
+# 广告曝光上报，拒绝并返回空文本 {}
+request if ${url} ~= /^https?:\/\/[^\/]*\.cainiao\.com\/gw\/mtop\.cainiao\.guoguo\.ads\.expose\.mreply\.cn\// then reject_dict(200)
+# 引导广告包，拒绝并返回空文本 {}
+request if ${url} ~= /^https?:\/\/guoguo-cdn\.cainiao\.com\/cnn_guide_ads\// then reject_dict(200)
+
+[Mitm]
+hostname = cn-acs.m.cainiao.com, netflow-mtop.cainiao.com, netflow-reply-mtop.cainiao.com, guoguo-cdn.cainiao.com
